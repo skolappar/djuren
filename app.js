@@ -34,6 +34,7 @@ const MAT = {
   not: { namn: 'Nöt', farg: '#a9784a' },
   honung: { namn: 'Honung', farg: '#e0a72f' },
   apple: { namn: 'Äpple', farg: '#d8544c' },
+  snigel: { namn: 'Snigel', farg: '#b98a52' },
   mask: { namn: 'Mask', farg: '#e08fa6' },
   fisk: { namn: 'Fisk', farg: '#5aa2cf' }
 };
@@ -43,7 +44,7 @@ const MAT = {
 const DJUR = {
   hare: { namn: 'Haren', mat: 'morot', mun: [0.22, -0.72], fur: '#cbb59a', furD: '#a8916f', belly: '#f5ebdb' },
   ekorre: { namn: 'Ekorren', mat: 'not', mun: [0.19, -0.68], fur: '#cf8442', furD: '#a8632b', belly: '#f4dcbd' },
-  igelkott: { namn: 'Igelkotten', mat: 'apple', mun: [0.34, -0.25], fur: '#93714f', furD: '#6d5138', belly: '#e0cbaa' },
+  igelkott: { namn: 'Igelkotten', mat: 'snigel', mun: [0.34, -0.25], fur: '#93714f', furD: '#6d5138', belly: '#e0cbaa' },
   fagel: { namn: 'Fågeln', mat: 'mask', mun: [0.34, -0.78], fur: '#6ba7b0', furD: '#4a8189', belly: '#eaf4f1' },
   raven: { namn: 'Räven', mat: 'fisk', mun: [0.38, -0.60], fur: '#e08b4a', furD: '#c0662c', belly: '#f8ece0' },
   bjorn: { namn: 'Björnen', mat: 'honung', mun: [0.00, -0.76], fur: '#9c6c3e', furD: '#7a4f28', belly: '#e3cba6' }
@@ -53,7 +54,7 @@ const DJUR = {
 const RUNDOR = [
   { d: 'hare', val: ['morot', 'fisk', 'not'] },
   { d: 'ekorre', val: ['not', 'morot', 'honung'] },
-  { d: 'igelkott', val: ['apple', 'not', 'mask'] },
+  { d: 'igelkott', val: ['snigel', 'not', 'apple'] },   /* hedgehogs eat snails and insects – the apple on the spines is a myth */
   { d: 'fagel', val: ['mask', 'apple', 'fisk'] },
   { d: 'raven', val: ['fisk', 'mask', 'apple'] },
   { d: 'bjorn', val: ['honung', 'fisk', 'not'] }
@@ -529,6 +530,27 @@ function drawMat(id, x, y, s) {
     ctx.beginPath(); ctx.moveTo(50, 30); ctx.lineTo(55, 14); ctx.stroke();
     elR(66, 20, 13, 7, -0.4, '#5f9e46');
     el(36, 48, 7, 10, 'rgba(255,255,255,.45)');
+  } else if (id === 'snigel') {
+    /* snigel: brun snäcka med spiral på en ljus kropp, två ögonspröt åt vänster */
+    ctx.beginPath();
+    ctx.moveTo(12, 80); ctx.quadraticCurveTo(14, 66, 26, 64);
+    ctx.lineTo(82, 66); ctx.quadraticCurveTo(94, 72, 88, 82);
+    ctx.closePath(); ctx.fillStyle = '#d9c29a'; ctx.fill();
+    ctx.strokeStyle = '#a88c5e'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = '#a88c5e'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(22, 66); ctx.lineTo(14, 40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(28, 64); ctx.lineTo(28, 38); ctx.stroke();
+    el(14, 38, 4.5, 4.5, COL.ink); el(28, 36, 4.5, 4.5, COL.ink);
+    el(60, 46, 27, 26, '#b98a52');
+    ctx.strokeStyle = '#7e5a31'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = '#7e5a31'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 5.2; a += 0.15) {
+      const rr2 = 2 + a * 1.35, px = 60 + Math.cos(a) * rr2, py = 46 + Math.sin(a) * rr2 * 0.96;
+      a ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+    el(50, 32, 6, 4, 'rgba(255,255,255,.35)');
   } else if (id === 'mask') {
     ctx.strokeStyle = '#e08fa6'; ctx.lineWidth = 15; ctx.lineCap = 'round';
     ctx.beginPath();
@@ -619,7 +641,7 @@ function drawKorg() {
   ctx.fillStyle = 'rgba(195,154,99,.28)';
   rr(xs[0] - r * 0.90, y - r * 0.10, (xs[2] - xs[0]) + r * 1.80, r * 0.72, r * 0.30); ctx.fill();
   G.chips = [];
-  const ids = runda().val;
+  const ids = G.ordning && G.ordning.length === 3 ? G.ordning : runda().val;
   for (let i = 0; i < ids.length; i++) {
     const x = xs[i];
     const id = ids[i];
@@ -823,6 +845,9 @@ function startRunda() {
   skolStart();
   G.phase = 'leta'; G.vald = null; G.drag = null; G.feed = null;
   G.fel = 0; G.wrongId = null; G.wrongT = 0; G.bubble = null; G.until = 0;
+  /* the right food is listed first in RUNDOR: shuffle, or it would always be the left one */
+  G.ordning = runda().val.slice();
+  for (let i = G.ordning.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = G.ordning[i]; G.ordning[i] = G.ordning[j]; G.ordning[j] = t; }
   speak(djurNu().namn + ' är hungrig. ' + fraga(), true);
 }
 

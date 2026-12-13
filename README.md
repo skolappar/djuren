@@ -30,7 +30,7 @@ Publish the app wherever you like:
 ## About this app
 
 Lek för barn 4–7 år: ett hungrigt djur i taget kommer in i gläntan och i korgen längst ner ligger
-tre saker. Barnet drar rätt mat till djuret (haren–morot, ekorren–nöt, igelkotten–äpple, fågeln–mask,
+tre saker. Barnet drar rätt mat till djuret (haren–morot, ekorren–nöt, igelkotten–snigel, fågeln–mask,
 räven–fisk, björnen–honung). Rätt mat ger tugg, läte och en stjärna; fel mat ger ett vänligt nej och
 efter två försök lyser rätt sak i korgen. Sex rundor, sedan fri lek med alla djuren.
 

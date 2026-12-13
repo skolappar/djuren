@@ -13,7 +13,7 @@ window.__ROST = {
  "Björnen vill ha mat.": "djuren-12",
  "Haren äter morot!": "djuren-13",
  "Ekorren äter nöt!": "djuren-14",
- "Igelkotten äter äpple!": "djuren-15",
+ "Igelkotten äter snigel!": "djuren-15",
  "Fågeln äter mask!": "djuren-16",
  "Räven äter fisk!": "djuren-17",
  "Björnen äter honung!": "djuren-18",
